@@ -1,5 +1,6 @@
 import time
-from plyer import notification
+import sys
+import os
 
 def start_stretch_timer():
     # 30 minutes in seconds
@@ -13,12 +14,19 @@ def start_stretch_timer():
         time.sleep(interval)
         
         # Trigger the system notification
-        notification.notify(
-            title="Stretch Break!",
-            message="You've been sitting for 30 minutes. Stand up and move!",
-            app_name="HealthTimer",
-            timeout=10 # Notification stays for 10 seconds
-        )
+        try:
+            from plyer import notification
+            notification.notify(
+                title="Stretch Break!",
+                message="You've been sitting for 30 minutes. Stand up and move!",
+                app_name="HealthTimer",
+                timeout=10 # Notification stays for 10 seconds
+            )
+        except Exception as e:
+            if sys.platform == 'darwin':
+                os.system("osascript -e 'display notification \"Time to stand up and move!\" with title \"Stretch Break!\"'")
+            else:
+                print("Stretch Break! You've been sitting for 30 minutes. Stand up and move!")
 
 if __name__ == "__main__":
     try:
